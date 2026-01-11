@@ -1,16 +1,21 @@
 import type { Express } from "express";
-import { createServer, type Server } from "http";
+import type { Server } from "http";
 import { storage } from "./storage";
+import { api } from "@shared/routes";
 
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
-  // put application routes here
-  // prefix all routes with /api
+  app.get(api.likes.get.path, async (req, res) => {
+    const count = await storage.getLikes();
+    res.json({ count });
+  });
 
-  // use storage to perform CRUD operations on the storage interface
-  // e.g. storage.insertUser(user) or storage.getUserByUsername(username)
+  app.post(api.likes.increment.path, async (req, res) => {
+    const count = await storage.incrementLikes();
+    res.json({ count });
+  });
 
   return httpServer;
 }
