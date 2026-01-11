@@ -1,22 +1,51 @@
 import { motion } from "framer-motion";
 import { Header } from "@/components/Header";
 import { LikeButton } from "@/components/LikeButton";
-import zigniImage from "@assets/stock_images/zigni_eritrean_spicy_994c2a4f.jpg";
+import { Button } from "@/components/ui/button";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
+import { Card, CardContent } from "@/components/ui/card";
+
+const slideshowImages = [
+  { src: "/images/zigni-overhead.jpg", alt: "Zigni Overhead View" },
+  { src: "/images/zigni-side-1.jpg", alt: "Zigni Side View 1" },
+  { src: "/images/zigni-side-2.jpg", alt: "Zigni Side View 2" },
+  { src: "/images/zigni-serving.jpg", alt: "Zigni Serving" },
+  { src: "/images/zigni-pan.jpg", alt: "Zigni in Pan" },
+  { src: "/images/zigni-close.jpg", alt: "Zigni Close Up" },
+  { src: "/images/berbere.jpg", alt: "Berbere Spice" },
+  { src: "/images/cooking-duo.jpg", alt: "Cooking Zigni" },
+];
 
 export default function Home() {
+  const showSecretTip = () => {
+    alert("Fun Fact: Zigni tastes even better the next day! The spices have more time to meld with the beef.");
+  };
+
   return (
-    <div className="min-h-screen bg-background selection:bg-primary/20">
+    <div className="min-h-screen bg-background selection:bg-primary/20 pb-20">
       <Header />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-start">
           
           {/* Text Content */}
           <motion.div 
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="order-2 lg:order-1 space-y-8"
+            className="space-y-8"
           >
             <div className="space-y-4">
               <span className="inline-block px-4 py-1.5 rounded-full bg-accent/20 text-accent-foreground text-sm font-semibold tracking-wide uppercase">
@@ -37,39 +66,90 @@ export default function Home() {
             <div className="pt-8 flex flex-col sm:flex-row items-center sm:items-start gap-8 border-t border-border">
               <LikeButton />
               
-              <div className="flex-1 space-y-2 text-center sm:text-left">
-                <h3 className="font-display font-semibold text-lg">Why I love it</h3>
-                <p className="text-sm text-muted-foreground">
-                  The combination of the spicy heat from the stew and the sour, spongey texture of the injera creates a flavor profile you simply can't find anywhere else. It's not just food; it's an experience meant to be shared.
-                </p>
+              <div className="flex-1 space-y-4 text-center sm:text-left">
+                <div className="space-y-2">
+                  <h3 className="font-display font-semibold text-lg">Why I love it</h3>
+                  <p className="text-sm text-muted-foreground">
+                    The combination of the spicy heat from the stew and the sour, spongey texture of the injera creates a flavor profile you simply can't find anywhere else.
+                  </p>
+                </div>
+                <Button 
+                  onClick={showSecretTip}
+                  variant="outline" 
+                  className="w-full sm:w-auto"
+                >
+                  Secret Cooking Tip
+                </Button>
               </div>
+            </div>
+
+            {/* Recipe Section */}
+            <div className="pt-12 space-y-6">
+              <h3 className="text-3xl font-display font-bold">The Recipe</h3>
+              <Accordion type="single" collapsible className="w-full">
+                <AccordionItem value="ingredients">
+                  <AccordionTrigger className="text-xl font-display">Ingredients</AccordionTrigger>
+                  <AccordionContent>
+                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                      <li>Beef (cubed)</li>
+                      <li>Onions (lots of them, finely chopped)</li>
+                      <li>Berbere spice blend</li>
+                      <li>Niter Kibbeh (spiced clarified butter)</li>
+                      <li>Garlic & Ginger (freshly minced)</li>
+                      <li>Tomato paste</li>
+                      <li>Water or beef stock</li>
+                    </ul>
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="steps">
+                  <AccordionTrigger className="text-xl font-display">Cooking Steps</AccordionTrigger>
+                  <AccordionContent>
+                    <ol className="list-decimal pl-6 space-y-3 text-muted-foreground">
+                      <li>Sauté onions in a heavy-bottomed pot without oil until they release moisture and turn soft.</li>
+                      <li>Add Niter Kibbeh and Berbere spice. Sauté until the aroma fills the room and the color deepens.</li>
+                      <li>Add the cubed beef. Brown it well on all sides, allowing the spices to coat every piece.</li>
+                      <li>Stir in tomato paste, garlic, and ginger. Add a splash of water if needed to prevent sticking.</li>
+                      <li>Cover and simmer on low heat for 1.5 to 2 hours. The meat should be melt-in-your-mouth tender.</li>
+                      <li>Serve hot, spread generously over fresh, tangy Injera. Eat with your hands!</li>
+                    </ol>
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
             </div>
           </motion.div>
 
-          {/* Image Content */}
+          {/* Slideshow Content */}
           <motion.div 
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, delay: 0.4 }}
-            className="order-1 lg:order-2 relative"
+            className="relative"
           >
-            <div className="relative aspect-[4/5] md:aspect-square w-full rounded-[2rem] overflow-hidden shadow-2xl shadow-primary/20 group">
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent z-10 opacity-60 group-hover:opacity-40 transition-opacity duration-500" />
-              <img 
-                src={zigniImage} 
-                alt="Zigni Eritrean spicy beef stew with injera bread" 
-                className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out"
-              />
-              
-              <div className="absolute bottom-8 left-8 right-8 z-20 text-white transform translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
-                <p className="font-display text-3xl font-medium mb-2">The Perfect Bite</p>
-                <p className="text-white/80 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
-                  Tearing off a piece of injera to scoop up the stew is the only way to eat it.
-                </p>
+            <Carousel className="w-full">
+              <CarouselContent>
+                {slideshowImages.map((image, index) => (
+                  <CarouselItem key={index}>
+                    <div className="p-1">
+                      <Card className="border-none bg-transparent">
+                        <CardContent className="flex aspect-[4/5] items-center justify-center p-0 relative rounded-[2rem] overflow-hidden shadow-2xl shadow-primary/20">
+                          <img 
+                            src={image.src} 
+                            alt={image.alt}
+                            className="w-full h-full object-cover"
+                          />
+                        </CardContent>
+                      </Card>
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <div className="flex justify-center gap-4 mt-8">
+                <CarouselPrevious className="static translate-y-0" />
+                <CarouselNext className="static translate-y-0" />
               </div>
-            </div>
+            </Carousel>
 
-            {/* Decorative element */}
+            {/* Decorative elements */}
             <div className="absolute -z-10 -bottom-12 -right-12 w-64 h-64 bg-accent/30 rounded-full blur-3xl opacity-50" />
             <div className="absolute -z-10 -top-12 -left-12 w-64 h-64 bg-primary/20 rounded-full blur-3xl opacity-50" />
           </motion.div>
