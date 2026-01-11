@@ -28,8 +28,6 @@ import {
 } from "@/components/ui/dialog";
 import { ExternalLink } from "lucide-react";
 import Autoplay from "embla-carousel-autoplay";
-import restaurantImg1 from "@assets/stock_images/eritrean_and_ethiopi_83663938.jpg";
-import restaurantImg2 from "@assets/stock_images/eritrean_and_ethiopi_1c34f794.jpg";
 
 const slideshowImages = [
   { src: "/images/zigni-side-1.jpg", alt: "Zigni Side View 1" },
@@ -72,7 +70,10 @@ export default function Home() {
               <span className="inline-block px-4 py-1.5 rounded-full bg-accent/20 text-accent-foreground text-sm font-semibold tracking-wide uppercase">
                 Eritrean Cuisine
               </span>
-              <h2 className="text-5xl md:text-7xl font-display font-bold text-foreground leading-[1.1]">
+              <h2 
+                className="font-bold text-foreground leading-[1.1]"
+                style={{ fontFamily: "'Georgia', serif", fontSize: "40px" }}
+              >
                 Zigni & <br/>
                 <span className="text-primary italic">Injera</span>
               </h2>
@@ -138,13 +139,13 @@ export default function Home() {
                           </p>
                           <div className="grid grid-cols-2 gap-4 mt-6">
                             <img 
-                              src={restaurantImg1} 
+                              src="/images/restaurant-dining.webp" 
                               alt="Eritrean Restaurant Interior" 
                               className="rounded-xl object-cover h-40 w-full"
                             />
                             <img 
-                              src={restaurantImg2} 
-                              alt="Ethiopian Dining Experience" 
+                              src="/images/food-platter.jpg" 
+                              alt="Eritrean Food Platter" 
                               className="rounded-xl object-cover h-40 w-full"
                             />
                           </div>
