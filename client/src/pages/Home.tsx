@@ -271,7 +271,7 @@ export default function Home() {
       </main>
 
       <footer className="py-8 text-center text-muted-foreground text-sm border-t border-border/40 bg-background/50">
-        <p>© {new Date().getFullYear()} MyFavoriteFood. Celebrating Eritrean flavors.</p>
+        <p>created by Abiel Tiezazu Berhe 2026</p>
       </footer>
     </div>
   );
