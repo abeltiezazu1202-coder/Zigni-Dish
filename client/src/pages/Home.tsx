@@ -28,6 +28,8 @@ import {
 } from "@/components/ui/dialog";
 import { ExternalLink } from "lucide-react";
 import Autoplay from "embla-carousel-autoplay";
+import restaurantImg1 from "@assets/stock_images/eritrean_and_ethiopi_83663938.jpg";
+import restaurantImg2 from "@assets/stock_images/eritrean_and_ethiopi_1c34f794.jpg";
 
 const slideshowImages = [
   { src: "/images/zigni-side-1.jpg", alt: "Zigni Side View 1" },
@@ -48,7 +50,8 @@ const culturalLinks = [
 ];
 
 export default function Home() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isTipModalOpen, setIsTipModalOpen] = useState(false);
+  const [isRestaurantModalOpen, setIsRestaurantModalOpen] = useState(false);
   const [api, setApi] = useState<CarouselApi>();
 
   return (
@@ -92,25 +95,64 @@ export default function Home() {
                   </p>
                 </div>
 
-                <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-                  <DialogTrigger asChild>
-                    <Button 
-                      variant="outline" 
-                      className="w-full sm:w-auto"
-                      data-testid="button-secret-tip"
-                    >
-                      Secret Cooking Tip
-                    </Button>
-                  </DialogTrigger>
-                  <DialogContent>
-                    <DialogHeader>
-                      <DialogTitle className="text-2xl font-display">Chef's Secret</DialogTitle>
-                      <DialogDescription className="text-lg pt-4 leading-relaxed">
-                        Fun Fact: Zigni tastes even better the next day! The spices have more time to meld with the beef, creating a deeper and more complex flavor profile. Always make a little extra!
-                      </DialogDescription>
-                    </DialogHeader>
-                  </DialogContent>
-                </Dialog>
+                <div className="flex flex-wrap justify-center sm:justify-start gap-4">
+                  <Dialog open={isTipModalOpen} onOpenChange={setIsTipModalOpen}>
+                    <DialogTrigger asChild>
+                      <Button 
+                        variant="outline" 
+                        className="w-full sm:w-auto"
+                        data-testid="button-secret-tip"
+                      >
+                        Secret Cooking Tip
+                      </Button>
+                    </DialogTrigger>
+                    <DialogContent>
+                      <DialogHeader>
+                        <DialogTitle className="text-2xl font-display">Chef's Secret</DialogTitle>
+                        <DialogDescription className="text-lg pt-4 leading-relaxed">
+                          Fun Fact: Zigni tastes even better the next day! The spices have more time to meld with the beef, creating a deeper and more complex flavor profile. Always make a little extra!
+                        </DialogDescription>
+                      </DialogHeader>
+                    </DialogContent>
+                  </Dialog>
+
+                  <Dialog open={isRestaurantModalOpen} onOpenChange={setIsRestaurantModalOpen}>
+                    <DialogTrigger asChild>
+                      <Button 
+                        variant="default" 
+                        className="w-full sm:w-auto"
+                        data-testid="button-restaurant-info"
+                      >
+                        Where to Eat
+                      </Button>
+                    </DialogTrigger>
+                    <DialogContent className="max-w-2xl">
+                      <DialogHeader>
+                        <DialogTitle className="text-2xl font-display">Dining Out</DialogTitle>
+                        <DialogDescription className="text-lg pt-4 space-y-4">
+                          <p>
+                            You can find authentic Zigni at Eritrean and Ethiopian restaurants. It's often listed as the star of the menu!
+                          </p>
+                          <p>
+                            While many people order meat platters, you can always request just Zigni with plenty of extra Injera. It's the ultimate comfort food.
+                          </p>
+                          <div className="grid grid-cols-2 gap-4 mt-6">
+                            <img 
+                              src={restaurantImg1} 
+                              alt="Eritrean Restaurant Interior" 
+                              className="rounded-xl object-cover h-40 w-full"
+                            />
+                            <img 
+                              src={restaurantImg2} 
+                              alt="Ethiopian Dining Experience" 
+                              className="rounded-xl object-cover h-40 w-full"
+                            />
+                          </div>
+                        </DialogDescription>
+                      </DialogHeader>
+                    </DialogContent>
+                  </Dialog>
+                </div>
               </div>
             </div>
 
