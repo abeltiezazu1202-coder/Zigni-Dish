@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Header } from "@/components/Header";
 import { LikeButton } from "@/components/LikeButton";
@@ -15,6 +15,7 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
+  type CarouselApi,
 } from "@/components/ui/carousel";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -26,9 +27,9 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { ExternalLink } from "lucide-react";
+import Autoplay from "embla-carousel-autoplay";
 
 const slideshowImages = [
-  { src: "/images/zigni-overhead.jpg", alt: "Zigni Overhead View" },
   { src: "/images/zigni-side-1.jpg", alt: "Zigni Side View 1" },
   { src: "/images/zigni-side-2.jpg", alt: "Zigni Side View 2" },
   { src: "/images/zigni-serving.jpg", alt: "Zigni Serving" },
@@ -48,6 +49,7 @@ const culturalLinks = [
 
 export default function Home() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [api, setApi] = useState<CarouselApi>();
 
   return (
     <div className="min-h-screen bg-background selection:bg-primary/20 pb-20">
@@ -153,9 +155,21 @@ export default function Home() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1, delay: 0.4 }}
-              className="relative"
+              className="relative mx-auto lg:mx-0 max-w-[450px]"
             >
-              <Carousel className="w-full">
+              <Carousel 
+                className="w-full"
+                setApi={setApi}
+                plugins={[
+                  Autoplay({
+                    delay: 4000,
+                  }),
+                ]}
+                opts={{
+                  align: "start",
+                  loop: true,
+                }}
+              >
                 <CarouselContent>
                   {slideshowImages.map((image, index) => (
                     <CarouselItem key={index}>
@@ -189,7 +203,7 @@ export default function Home() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.6 }}
-              className="space-y-6 bg-accent/5 p-8 rounded-[2rem] border border-border/50"
+              className="space-y-6 bg-accent/5 p-8 rounded-[2rem] border border-border/50 max-w-[450px] mx-auto lg:mx-0"
             >
               <h3 className="text-2xl font-display font-bold">Cultural Traditions</h3>
               <div className="space-y-4">
