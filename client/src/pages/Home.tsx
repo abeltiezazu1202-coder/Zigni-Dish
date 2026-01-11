@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Header } from "@/components/Header";
 import { LikeButton } from "@/components/LikeButton";
@@ -16,6 +17,15 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Card, CardContent } from "@/components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { ExternalLink } from "lucide-react";
 
 const slideshowImages = [
   { src: "/images/zigni-overhead.jpg", alt: "Zigni Overhead View" },
@@ -28,10 +38,16 @@ const slideshowImages = [
   { src: "/images/cooking-duo.jpg", alt: "Cooking Zigni" },
 ];
 
+const culturalLinks = [
+  { title: "Eritrean Coffee Ceremony", url: "https://en.wikipedia.org/wiki/Coffee_ceremony" },
+  { title: "Injera: The Soul of the Plate", url: "https://en.wikipedia.org/wiki/Injera" },
+  { title: "Eritrean Traditional Clothing (Zuria)", url: "https://en.wikipedia.org/wiki/Eritrean_clothing" },
+  { title: "Berbere: The Spice of Life", url: "https://en.wikipedia.org/wiki/Berbere" },
+  { title: "History of Eritrean Cuisine", url: "https://www.worldfoodwine.com/eritrean-cuisine" },
+];
+
 export default function Home() {
-  const showSecretTip = () => {
-    alert("Fun Fact: Zigni tastes even better the next day! The spices have more time to meld with the beef.");
-  };
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   return (
     <div className="min-h-screen bg-background selection:bg-primary/20 pb-20">
@@ -73,13 +89,26 @@ export default function Home() {
                     The combination of the spicy heat from the stew and the sour, spongey texture of the injera creates a flavor profile you simply can't find anywhere else.
                   </p>
                 </div>
-                <Button 
-                  onClick={showSecretTip}
-                  variant="outline" 
-                  className="w-full sm:w-auto"
-                >
-                  Secret Cooking Tip
-                </Button>
+
+                <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
+                  <DialogTrigger asChild>
+                    <Button 
+                      variant="outline" 
+                      className="w-full sm:w-auto"
+                      data-testid="button-secret-tip"
+                    >
+                      Secret Cooking Tip
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent>
+                    <DialogHeader>
+                      <DialogTitle className="text-2xl font-display">Chef's Secret</DialogTitle>
+                      <DialogDescription className="text-lg pt-4 leading-relaxed">
+                        Fun Fact: Zigni tastes even better the next day! The spices have more time to meld with the beef, creating a deeper and more complex flavor profile. Always make a little extra!
+                      </DialogDescription>
+                    </DialogHeader>
+                  </DialogContent>
+                </Dialog>
               </div>
             </div>
 
@@ -119,40 +148,67 @@ export default function Home() {
           </motion.div>
 
           {/* Slideshow Content */}
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 0.4 }}
-            className="relative"
-          >
-            <Carousel className="w-full">
-              <CarouselContent>
-                {slideshowImages.map((image, index) => (
-                  <CarouselItem key={index}>
-                    <div className="p-1">
-                      <Card className="border-none bg-transparent">
-                        <CardContent className="flex aspect-[4/5] items-center justify-center p-0 relative rounded-[2rem] overflow-hidden shadow-2xl shadow-primary/20">
-                          <img 
-                            src={image.src} 
-                            alt={image.alt}
-                            className="w-full h-full object-cover"
-                          />
-                        </CardContent>
-                      </Card>
-                    </div>
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-              <div className="flex justify-center gap-4 mt-8">
-                <CarouselPrevious className="static translate-y-0" />
-                <CarouselNext className="static translate-y-0" />
-              </div>
-            </Carousel>
+          <div className="space-y-12">
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1, delay: 0.4 }}
+              className="relative"
+            >
+              <Carousel className="w-full">
+                <CarouselContent>
+                  {slideshowImages.map((image, index) => (
+                    <CarouselItem key={index}>
+                      <div className="p-1">
+                        <Card className="border-none bg-transparent">
+                          <CardContent className="flex aspect-[4/5] items-center justify-center p-0 relative rounded-[2rem] overflow-hidden shadow-2xl shadow-primary/20">
+                            <img 
+                              src={image.src} 
+                              alt={image.alt}
+                              className="w-full h-full object-cover"
+                            />
+                          </CardContent>
+                        </Card>
+                      </div>
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+                <div className="flex justify-center gap-4 mt-8">
+                  <CarouselPrevious className="static translate-y-0" />
+                  <CarouselNext className="static translate-y-0" />
+                </div>
+              </Carousel>
 
-            {/* Decorative elements */}
-            <div className="absolute -z-10 -bottom-12 -right-12 w-64 h-64 bg-accent/30 rounded-full blur-3xl opacity-50" />
-            <div className="absolute -z-10 -top-12 -left-12 w-64 h-64 bg-primary/20 rounded-full blur-3xl opacity-50" />
-          </motion.div>
+              {/* Decorative elements */}
+              <div className="absolute -z-10 -bottom-12 -right-12 w-64 h-64 bg-accent/30 rounded-full blur-3xl opacity-50" />
+              <div className="absolute -z-10 -top-12 -left-12 w-64 h-64 bg-primary/20 rounded-full blur-3xl opacity-50" />
+            </motion.div>
+
+            {/* Cultural Links Section */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.6 }}
+              className="space-y-6 bg-accent/5 p-8 rounded-[2rem] border border-border/50"
+            >
+              <h3 className="text-2xl font-display font-bold">Cultural Traditions</h3>
+              <div className="space-y-4">
+                {culturalLinks.map((link, index) => (
+                  <a
+                    key={index}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between p-4 rounded-xl bg-background hover:bg-accent/10 transition-colors border border-border group"
+                    data-testid={`link-cultural-${index}`}
+                  >
+                    <span className="font-medium">{link.title}</span>
+                    <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                  </a>
+                ))}
+              </div>
+            </motion.div>
+          </div>
 
         </div>
       </main>
