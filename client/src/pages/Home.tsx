@@ -178,14 +178,50 @@ export default function Home() {
                 <AccordionItem value="steps">
                   <AccordionTrigger className="text-xl font-display">Cooking Steps</AccordionTrigger>
                   <AccordionContent>
-                    <ol className="list-decimal pl-6 space-y-3 text-muted-foreground">
-                      <li>Sauté onions in a heavy-bottomed pot without oil until they release moisture and turn soft.</li>
-                      <li>Add Niter Kibbeh and Berbere spice. Sauté until the aroma fills the room and the color deepens.</li>
-                      <li>Add the cubed beef. Brown it well on all sides, allowing the spices to coat every piece.</li>
-                      <li>Stir in tomato paste, garlic, and ginger. Add a splash of water if needed to prevent sticking.</li>
-                      <li>Cover and simmer on low heat for 1.5 to 2 hours. The meat should be melt-in-your-mouth tender.</li>
-                      <li>Serve hot, spread generously over fresh, tangy Injera. Eat with your hands!</li>
-                    </ol>
+                    <div className="space-y-6">
+                      <ol className="list-decimal pl-6 space-y-3 text-muted-foreground">
+                        <li>Sauté onions in a heavy-bottomed pot without oil until they release moisture and turn soft.</li>
+                        <li>Add Niter Kibbeh and Berbere spice. Sauté until the aroma fills the room and the color deepens.</li>
+                        <li>Add the cubed beef. Brown it well on all sides, allowing the spices to coat every piece.</li>
+                        <li>Stir in tomato paste, garlic, and ginger. Add a splash of water if needed to prevent sticking.</li>
+                        <li>Cover and simmer on low heat for 1.5 to 2 hours. The meat should be melt-in-your-mouth tender.</li>
+                        <li>Serve hot, spread generously over fresh, tangy Injera. Eat with your hands!</li>
+                      </ol>
+                      
+                      <div className="pt-6 border-t border-border/50 space-y-4">
+                        <h4 className="font-display font-semibold text-lg">Watch and Learn</h4>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <a 
+                            href="https://www.youtube.com/watch?v=02f9Uo18fDk" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-3 p-3 rounded-xl bg-primary/5 hover:bg-primary/10 transition-colors border border-primary/10 group"
+                          >
+                            <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
+                              <ExternalLink className="w-5 h-5" />
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <p className="font-medium text-sm truncate">Authentic Zigni Recipe</p>
+                              <p className="text-xs text-muted-foreground">Video Guide 1</p>
+                            </div>
+                          </a>
+                          <a 
+                            href="https://www.youtube.com/watch?v=N4lB2W2oU_k" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-3 p-3 rounded-xl bg-primary/5 hover:bg-primary/10 transition-colors border border-primary/10 group"
+                          >
+                            <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
+                              <ExternalLink className="w-5 h-5" />
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <p className="font-medium text-sm truncate">Spicy Beef Stew (Zigni)</p>
+                              <p className="text-xs text-muted-foreground">Video Guide 2</p>
+                            </div>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>
